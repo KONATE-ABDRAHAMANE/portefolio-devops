@@ -1,0 +1,11 @@
+nom_du_projet: "Deployement Apache"
+groupe_cible: "webservers"
+utilisateur: "admin"
+
+paquets:
+  - apache2
+  - curl
+
+service: "apache2"
+port: 80
+environnement: "production"
