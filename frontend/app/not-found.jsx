@@ -1,1 +1,0 @@
-export default function NotFound(){return <main className="container detail-page"><p className="eyebrow"><span/> 404</p><h1>Page introuvable<span className="accent">.</span></h1><p>Cette page ou ce projet n'est plus disponible.</p><a className="btn primary" href="/">Retour au portfolio</a></main>}

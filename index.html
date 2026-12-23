@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio d’Abdrahamane KONATE — développement Full Stack, administration système et spécialisation DevOps. Projets, compétences, parcours et contact.">
+  <meta name="theme-color" content="#f5f5ee">
+  <title>Abdrahamane KONATE — Full Stack & DevOps</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#accueil">Aller au contenu</a>
+  <header class="site-header"><div class="nav-inner">
+    <a class="brand" href="#accueil" aria-label="Accueil Abdrahamane KONATE"><span class="brand-mark">ak<span>.</span></span><span class="brand-text">Abdrahamane<br><b>KONATE</b></span></a>
+    <nav id="navigation" aria-label="Navigation principale">
+      <a class="active" href="#accueil">Accueil</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a>
+    </nav>
+    <div class="header-actions"><button class="icon-button" id="theme-toggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false">☾</button><a class="contact-nav" href="#contact">Me contacter <span>↗</span></a><button type="button" class="icon-button menu-button" id="nav-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Afficher ou masquer le menu">☰</button></div>
+  </div></header>
+  <main>
+    <section class="hero container" id="accueil">
+      <div class="hero-copy">
+        <div class="availability"><i></i> Recherche de stage DevOps / Cloud en 2027</div>
+        <p class="hello">Bonjour, je suis Abdrahamane KONATE.</p>
+        <h1>Du code à<br>la <em>production.</em></h1>
+        <p class="hero-role">Développeur Full Stack <span>×</span> DevOps en formation</p>
+        <p class="hero-desc">Je relie le développement applicatif à l’automatisation des infrastructures. Mon objectif : construire des systèmes fiables, maintenables et reproductibles.</p>
+        <div class="hero-actions"><a class="button primary" href="#projets">Découvrir mes projets <span>↘</span></a><a class="button secondary" href="assets/CV-Abdrahamane-KONATE.pdf" download>↓ Télécharger mon CV</a></div>
+        <div class="hero-meta"><span>⌖ Île-de-France</span><a href="https://github.com/KONATE-ABDRAHAMANE" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration du cycle DevOps">
+        <div class="hero-art-top"><span><i></i> DEV + OPS</span><span class="art-top-right">ARCHITECTURE</span></div>
+        <div class="art-title">Build. Ship.<br><em>Operate.</em></div>
+        <div class="hero-orbit">
+          <div class="orbit-box orbit-code"><span class="orbit-icon">&lt;/&gt;</span><b>Code</b><small>React · Java</small></div>
+          <div class="orbit-box orbit-test"><span class="orbit-icon">✓</span><b>Tests</b><small>Git · CI/CD</small></div>
+          <div class="orbit-box orbit-deploy"><span class="orbit-icon">⇄</span><b>Déploiement</b><small>Ansible · Linux</small></div>
+          <div class="orbit-box orbit-ops"><span class="orbit-icon">▥</span><b>Exploitation</b><small>Logs · SLI/SLO</small></div>
+          <div class="orbit-center"><span>AK</span><small>Full Stack<br>+ DevOps</small></div>
+        </div>
+        <div class="hero-console"><div><span>$</span> ansible webservers -m ping</div><div><b>web-server-1</b><span>pong ✓</span></div><div><b>web-server-2</b><span>pong ✓</span></div></div>
+        <div class="art-foot">Illustration du lab Ansible · 2 nœuds gérés</div>
+      </div>
+    </section>
+    <div class="stack-band"><div class="container stack-inner"><span>Ma stack</span><b><i>⌘</i> Linux</b><b><i>⚙</i> Ansible</b><b><i>◇</i> Docker</b><b><i>◈</i> Spring Boot</b><b><i>⚛</i> React</b><b><i>▤</i> PostgreSQL</b></div></div>
+    <section class="section container" id="projets">
+      <div class="section-head"><div><p class="kicker"><i></i> Réalisations</p><h2>Projets &amp;<br class="mobile-break"> <em>laboratoires.</em></h2><p>Projets en entreprise, exercices d’infrastructure et travaux de formation.</p></div><a class="inline-link" href="https://github.com/KONATE-ABDRAHAMANE" target="_blank" rel="noopener noreferrer">Voir mon GitHub ↗</a></div>
+      <div class="project-toolbar">
+        <div class="filter-group" role="group" aria-label="Catégories"><button type="button" class="filter" data-filter="Tous" aria-pressed="true">Tous</button><button type="button" class="filter" data-filter="DevOps" aria-pressed="false">DevOps</button><button type="button" class="filter" data-filter="Full Stack" aria-pressed="false">Full Stack</button><button type="button" class="filter" data-filter="Infrastructure" aria-pressed="false">Infrastructure</button></div>
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Rechercher un projet" aria-label="Rechercher un projet"></label>
+      </div>
+      <p class="result-count" id="project-count" aria-live="polite">6 projets</p>
+      <div class="project-grid"><article class="project-card" data-project="nexora-ansible" data-category="DevOps" data-body="Lab de formation : un nœud de contrôle pilote deux serveurs Ubuntu via SSH. Un générateur Python et Jinja2 transforme des variables en playbook YAML. L&#x27;inventaire Ansible permet de cibler les hôtes, installer les paquets et gérer les services. Le projet illustre l&#x27;idempotence, la séparation des paramètres et le déploiement reproductible." data-link="">
+<div class="project-art art-automation" aria-label="Illustration de l’architecture du projet"><div class="visual-caption"><span class="dot"></span> Lab infrastructure <span class="v-icon">⌘</span></div><div class="art-terminal"><div class="mini-top"><i></i><i></i><i></i><span>control-node</span></div><div><span class="cli">$</span> ansible webservers -m ping</div><div class="mini-ok">web-server-1 <b>pong</b></div><div class="mini-ok">web-server-2 <b>pong</b></div></div><div class="art-tag">Ansible · SSH · Linux</div></div>
+<div class="project-content"><div class="project-meta"><span class="project-category">DevOps</span><span class="project-status">Lab de formation</span></div>
+<h3 class="project-title">Automatisation d&#x27;une infrastructure web</h3><p class="project-summary">Déployer Apache sur plusieurs serveurs Linux avec Ansible et générer des playbooks à la demande.</p><div class="tags"><span>Ansible</span><span>Linux</span><span>Python</span><span>Jinja2</span><span>SSH</span></div>
+<button class="project-link" data-open-project="nexora-ansible" type="button">Voir le projet <span aria-hidden="true">↗</span></button></div></article>
+<article class="project-card" data-project="badminton-fullstack" data-category="Full Stack" data-body="Projet réalisé lors du stage GRPG en 2025. Développement Java / Spring Boot et React avec base SQL. Intégration de tests unitaires, d&#x27;intégration et fonctionnels au pipeline CI/CD. Utilisation de Git Flow pour structurer le travail et les branches." data-link="">
+<div class="project-art art-app" aria-label="Illustration de l’architecture du projet"><div class="visual-caption"><span class="dot"></span> Architecture applicative <span class="v-icon">↗</span></div><div class="art-app"><div class="app-toolbar"><i></i><i></i><i></i></div><div class="app-layout"><div class="app-menu"><div></div><div></div><div></div></div><div class="app-main"><div class="app-head">Interface React</div><div class="app-line"></div><div class="app-row"><div>API</div><div>SQL</div></div></div></div></div><div class="art-tag">Application métier · REST</div></div>
+<div class="project-content"><div class="project-meta"><span class="project-category">Full Stack</span><span class="project-status">Stage professionnel</span></div>
+<h3 class="project-title">Application de gestion de badminton</h3><p class="project-summary">Conception d&#x27;une application métier : gestion des matchs, des utilisateurs et des droits d&#x27;accès.</p><div class="tags"><span>Java</span><span>Spring Boot</span><span>React</span><span>SQL</span><span>CI/CD</span></div>
+<button class="project-link" data-open-project="badminton-fullstack" type="button">Voir le projet <span aria-hidden="true">↗</span></button></div></article>
+<article class="project-card" data-project="reseau-cisco" data-category="Infrastructure" data-body="Travaux pratiques Cisco Packet Tracer. Création des VLAN 10, 20 et 30, configuration des ports access et trunk, plan d&#x27;adressage, interfaces et routage. Validation progressive via show interfaces trunk, show ip interface brief et ping." data-link="">
+<div class="project-art art-network" aria-label="Illustration de l’architecture du projet"><div class="visual-caption"><span class="dot"></span> Topologie réseau <span class="v-icon">⌘</span></div><div class="art-network"><div class="net-router"><span class="net-symbol">⇄</span> Router</div><div class="net-lines"><i></i><i></i><i></i></div><div class="net-end"><span>VLAN 10</span><span>VLAN 20</span><span>VLAN 30</span></div></div><div class="art-tag">Cisco · Trunk · Routage</div></div>
+<div class="project-content"><div class="project-meta"><span class="project-category">Infrastructure</span><span class="project-status">Lab de formation</span></div>
+<h3 class="project-title">Réseaux segmentés &amp; routage</h3><p class="project-summary">Conception et dépannage de réseaux Cisco : VLAN, trunks, routage inter-VLAN et passerelles.</p><div class="tags"><span>Cisco</span><span>VLAN</span><span>TCP/IP</span><span>Packet Tracer</span></div>
+<button class="project-link" data-open-project="reseau-cisco" type="button">Voir le projet <span aria-hidden="true">↗</span></button></div></article>
+<article class="project-card" data-project="ecommerce" data-category="Full Stack" data-body="Projet de formation 2023–2024 : développement d&#x27;une application e-commerce avec Symfony, React et MySQL. Mise en œuvre des fonctionnalités métier, du stockage relationnel et de l&#x27;administration." data-link="">
+<div class="project-art art-shop" aria-label="Illustration de l’architecture du projet"><div class="visual-caption"><span class="dot"></span> Gestion commerciale <span class="v-icon">↗</span></div><div class="art-shop"><div class="shop-box"><span>▦</span> Produits</div><div class="shop-box"><span>▤</span> Stocks</div><div class="shop-box"><span>◉</span> Utilisateurs</div></div><div class="art-tag">Symfony · MySQL · React</div></div>
+<div class="project-content"><div class="project-meta"><span class="project-category">Full Stack</span><span class="project-status">Projet de formation</span></div>
+<h3 class="project-title">E-commerce Full Stack</h3><p class="project-summary">Gestion des produits, stocks, utilisateurs et administration d&#x27;une boutique.</p><div class="tags"><span>Symfony</span><span>React</span><span>MySQL</span><span>REST</span></div>
+<button class="project-link" data-open-project="ecommerce" type="button">Voir le projet <span aria-hidden="true">↗</span></button></div></article>
+<article class="project-card" data-project="digital-factory" data-category="Full Stack" data-body="Stage Digital Factory en 2024. Travail sur une application Full Stack structurée autour d&#x27;une architecture MVC, d&#x27;une API REST, d&#x27;une base PostgreSQL et de tests." data-link="">
+<div class="project-art art-database" aria-label="Illustration de l’architecture du projet"><div class="visual-caption"><span class="dot"></span> Données & API <span class="v-icon">↗</span></div><div class="art-pipeline"><span><b>React</b><small>Client</small></span><i>→</i><span><b>REST</b><small>Spring Boot</small></span><i>→</i><span><b>SQL</b><small>PostgreSQL</small></span></div><div class="art-tag">MVC · Tests · Git</div></div>
+<div class="project-content"><div class="project-meta"><span class="project-category">Full Stack</span><span class="project-status">Stage professionnel</span></div>
+<h3 class="project-title">API REST &amp; application métier</h3><p class="project-summary">Application React / Spring Boot connectée à PostgreSQL.</p><div class="tags"><span>Spring Boot</span><span>React</span><span>PostgreSQL</span><span>Git</span></div>
+<button class="project-link" data-open-project="digital-factory" type="button">Voir le projet <span aria-hidden="true">↗</span></button></div></article>
+<article class="project-card" data-project="cloud-ci-cd" data-category="DevOps" data-body="Projet certifiant en préparation dans le cadre de la formation DevOps 2026–2027. Objectifs : infrastructure as code, images Docker, orchestration Kubernetes, pipelines CI/CD, métriques, logs et alertes. Le périmètre et les résultats seront complétés pendant la formation." data-link="">
+<div class="project-art art-cloud" aria-label="Illustration de l’architecture du projet"><div class="visual-caption"><span class="dot"></span> Cycle de déploiement <span class="v-icon">↻</span></div><div class="art-pipeline"><span><b>CI</b><small>Tests</small></span><i>→</i><span><b>Docker</b><small>Image</small></span><i>→</i><span><b>Ops</b><small>Logs</small></span></div><div class="art-tag">En préparation · Formation</div></div>
+<div class="project-content"><div class="project-meta"><span class="project-category">DevOps</span><span class="project-status">En préparation</span></div>
+<h3 class="project-title">Déploiement continu &amp; supervision</h3><p class="project-summary">Parcours de formation : conteneuriser, automatiser le déploiement et surveiller les services.</p><div class="tags"><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>SLI/SLO</span></div>
+<button class="project-link" data-open-project="cloud-ci-cd" type="button">Voir le projet <span aria-hidden="true">↗</span></button></div></article></div>
+      <div id="empty-projects" class="empty" hidden><p>Aucun projet trouvé.</p><button id="reset-projects" class="button secondary" type="button">Réinitialiser la recherche</button></div>
+    </section>
+    <section class="section skill-section" id="competences"><div class="container">
+      <div class="section-head"><div><p class="kicker"><i></i> Compétences techniques</p><h2>Une double <em>expertise.</em></h2><p>Le développement d’applications et leur mise en production.</p></div></div>
+      <div class="skill-grid"><article class="skill"><div class="skill-symbol">>_</div><h3>Systèmes &amp; réseau</h3><div class="tags"><span>Linux</span><span>Bash</span><span>SSH / SCP</span><span>Cisco / VLAN</span><span>systemd</span></div></article><article class="skill"><div class="skill-symbol">⚙</div><h3>Automatisation &amp; IaC</h3><div class="tags"><span>Ansible</span><span>Python</span><span>Jinja2</span><span>Terraform (formation)</span></div></article><article class="skill"><div class="skill-symbol">▣</div><h3>Conteneurs &amp; CI/CD</h3><div class="tags"><span>Git / Git Flow</span><span>GitLab CI/CD</span><span>Jenkins</span><span>Docker</span><span>Kubernetes (formation)</span></div></article><article class="skill"><div class="skill-symbol">&lt;/&gt;</div><h3>Développement Full Stack</h3><div class="tags"><span>Java</span><span>Spring Boot</span><span>React</span><span>Symfony</span><span>PHP</span><span>JavaScript</span><span>API REST</span></div></article><article class="skill"><div class="skill-symbol">☁</div><h3>Cloud &amp; supervision</h3><div class="tags"><span>Azure / AWS (formation)</span><span>IAM</span><span>SLI / SLO</span><span>Logs</span><span>Alertes</span></div></article><article class="skill"><div class="skill-symbol">▤</div><h3>Données &amp; qualité</h3><div class="tags"><span>PostgreSQL</span><span>MySQL</span><span>SQL</span><span>JUnit</span><span>SonarQube</span></div></article></div>
+    </div></section>
+    <section class="section container" id="parcours">
+      <div class="section-head"><div><p class="kicker"><i></i> À propos</p><h2>Mon <em>parcours.</em></h2><p class="wide">Développeur Full Stack Java / Spring Boot et React, je me spécialise aujourd&#x27;hui en administration système DevOps. Mes expériences en entreprise m&#x27;ont donné une pratique des API REST, des tests automatisés et de Git Flow. Je développe à présent mes compétences en Linux, IaC, conteneurisation et supervision.</p></div><a href="assets/CV-Abdrahamane-KONATE.pdf" download class="inline-link">Télécharger le CV ↓</a></div>
+      <div class="timeline-grid"><div class="timeline"><h3 class="timeline-heading"><span>↗</span> Expériences</h3><article class="timeline-item"><span class="timeline-date">Fév. — Sept. 2025</span><h3>Concepteur développeur d&#x27;applications</h3><p class="timeline-org">GRPG · Stage</p><p>Application de gestion des matchs de badminton, Java / Spring Boot, React et SQL. Tests unitaires, d&#x27;intégration et fonctionnels dans le pipeline CI/CD, Git Flow et droits d&#x27;accès.</p></article><article class="timeline-item"><span class="timeline-date">Fév. — Mai 2024</span><h3>Concepteur développeur</h3><p class="timeline-org">Digital Factory · Stage</p><p>Application Full Stack React / Spring Boot, API REST et PostgreSQL. Architecture MVC, tests et gestion du code avec Git.</p></article></div><div class="timeline"><h3 class="timeline-heading"><span>◇</span> Formations</h3><article class="timeline-item"><span class="timeline-date">Nov. 2026 — Juil. 2027</span><h3>Administrateur système DevOps</h3><p class="timeline-org">SJT · Niveau 6</p><p>Formation en cours : infrastructure cloud, automatisation, CI/CD et supervision.</p></article><article class="timeline-item"><span class="timeline-date">Fév. — Sept. 2025</span><h3>Concepteur développeur d&#x27;applications</h3><p class="timeline-org">G2R · Niveau 6</p><p>Titre obtenu.</p></article><article class="timeline-item"><span class="timeline-date">Oct. 2022 — Sept. 2023</span><h3>Développeur web et web mobile</h3><p class="timeline-org">IMIE · Niveau 5</p><p>Titre obtenu.</p></article><article class="timeline-item"><span class="timeline-date">Oct. 2021 — Juil. 2022</span><h3>Bachelor Full Stack — socle numérique</h3><p class="timeline-org">EPSI</p><p>Fondamentaux du développement.</p></article></div></div>
+      <div class="intern-banner"><div><p class="banner-label"><i></i> Stage DevOps / Cloud</p><h3>Prêt à contribuer à votre équipe.</h3><p>490 h au total · formation professionnelle · convention SJT</p><div class="dates"><span>01 fév. — 26 mars 2027 · 280 h</span><span>10 mai — 22 juin 2027 · 210 h</span></div></div><a href="#contact" class="button primary">Échangeons ↗</a></div>
+    </section>
+    <section class="container contact-section" id="contact"><div class="contact-panel">
+      <div class="contact-copy"><p class="kicker"><i></i> Contact</p><h2>Construisons<br>la <em>suite.</em></h2><p>Une opportunité, un stage DevOps ou un projet Full Stack ? Je serai ravi d’en discuter.</p>
+        <div class="contact-info"><span class="contact-icon">@</span><div><small>E-mail</small><a id="email-address" href="mailto:abdrahamanekonate738@gmail.com">abdrahamanekonate738@gmail.com</a></div><button id="copy-email" class="icon-button copy" type="button" aria-label="Copier mon adresse e-mail">▢</button></div><p id="copy-status" aria-live="polite" class="copy-status"></p>
+        <div class="contact-info"><span class="contact-icon">↗</span><div><small>GitHub</small><a href="https://github.com/KONATE-ABDRAHAMANE" target="_blank" rel="noopener noreferrer">KONATE-ABDRAHAMANE</a></div><a class="icon-button copy" href="https://github.com/KONATE-ABDRAHAMANE" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir GitHub">↗</a></div>
+      </div>
+      <form id="contact-form" class="contact-form"><h3>Préparer un message</h3><div class="form-grid"><label>Votre nom<input name="name" autocomplete="name" required maxlength="100" placeholder="Jean Dupont"></label><label>Votre e-mail<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="jean@entreprise.fr"></label></div><label>Objet<input name="subject" required maxlength="150" placeholder="Opportunité DevOps"></label><label>Message<textarea name="message" rows="5" required minlength="10" maxlength="3000" placeholder="Bonjour Abdrahamane…"></textarea></label><p class="form-note">Le formulaire ouvre votre messagerie avec le texte préparé. Aucun message n’est stocké sur ce site.</p><button class="button primary" type="submit">Ouvrir ma messagerie <span>↗</span></button><p class="form-note" id="contact-status" role="status"></p></form>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#accueil"><span class="brand-mark">ak<span>.</span></span><span>Abdrahamane KONATE</span></a><p>© <span id="year">2026</span> · Full Stack &amp; DevOps</p><a class="inline-link" href="#accueil">Retour en haut ↑</a></div></footer>
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner"><button type="button" class="icon-button dialog-close" id="dialog-close" aria-label="Fermer la fiche projet">×</button><p class="kicker" id="dialog-category"></p><h2 id="dialog-title"></h2><p class="dialog-lead" id="dialog-summary"></p><div class="tags" id="dialog-tags"></div><h3>Contexte et réalisation</h3><p id="dialog-body"></p><a class="button secondary" id="dialog-proof" target="_blank" rel="noopener noreferrer" hidden>Consulter le projet ↗</a><a class="button primary" href="https://github.com/KONATE-ABDRAHAMANE" target="_blank" rel="noopener noreferrer">Mon profil GitHub ↗</a></div>
+  </dialog>
+  <noscript><div class="noscript">JavaScript est désactivé : les contenus restent visibles. Pour me contacter, utilisez le lien e-mail direct.</div></noscript>
+</body>
+</html>
