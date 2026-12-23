@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio d’Abdrahamane KONATE — développement Full Stack, automatisation, systèmes, réseau et DevOps.">
+  <meta name="theme-color" content="#10141d">
+  <title>Contact — Abdrahamane KONATE</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="contact.js"></script>
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">Aller au contenu</a>
+<header id="site-header" class="site-header"></header>
+<main id="main">
+<section class="container contact-layout"><div class="contact-copy"><p class="eyebrow"><i></i> Contact</p><h1>Parlons de<br>la suite<span class="accent">.</span></h1><p>Une opportunité, un stage DevOps ou un projet Full Stack ? Envoie-moi ton message ou demande à être rappelé.</p><div class="channel"><span class="channel-icon">✉</span><div><h3>Message par e-mail</h3><p>Pour présenter une offre, une collaboration ou un projet.</p></div></div><div class="channel"><span class="channel-icon">☎</span><div><h3>Demande de rappel</h3><p>Laisse ton numéro et un créneau pour que je puisse te recontacter.</p></div></div><a class="inline-link" href="https://github.com/KONATE-ABDRAHAMANE" target="_blank" rel="noopener noreferrer">Mon profil GitHub ↗</a></div>
+<div class="form-panel"><h2>Envoyer une demande.</h2><div class="form-tabs" role="group" aria-label="Mode de contact"><button class="form-tab" type="button" data-mode="email" aria-pressed="true">✉ Message</button><button class="form-tab" type="button" data-mode="callback" aria-pressed="false">☎ Être rappelé</button></div>
+<form id="contact-form">
+ <label>Votre nom<input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Jean Dupont"></label>
+ <fieldset id="email-fields"><label>Votre e-mail<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="prenom@entreprise.fr"></label><label>Objet<input name="subject" required minlength="2" maxlength="100" placeholder="Opportunité DevOps"></label><label>Message<textarea name="message" rows="5" required minlength="10" maxlength="2500" placeholder="Bonjour Abdrahamane…"></textarea></label></fieldset>
+ <fieldset id="callback-fields" hidden disabled><label>Votre téléphone<input type="tel" name="phone" required minlength="8" maxlength="26" autocomplete="tel" placeholder="+33 6 XX XX XX XX"></label><label>Créneau de rappel<select name="slot" required><option value="any">Sans préférence</option><option value="morning">Matin</option><option value="afternoon">Après-midi</option><option value="evening">Fin de journée</option></select></label><label>Contexte (facultatif)<textarea name="context" rows="4" maxlength="1200" placeholder="À propos de votre demande…"></textarea></label><p class="sms-note" id="sms-note">L’alerte SMS dépend de l’activation du service.</p></fieldset>
+ <div class="honey" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+ <label class="consent"><input name="consent" type="checkbox" required> <span>J’accepte que les informations soient utilisées pour traiter ma demande. <a href="confidentialite.html">Confidentialité</a></span></label>
+ <div id="challenge" aria-label="Vérification anti-spam"></div><p id="form-status" role="status" class="form-status">Vérification du service de contact…</p>
+ <button class="button primary submit" id="submit" disabled type="submit">Envoyer mon message ↗</button>
+ </form></div></section></main>
+<footer id="site-footer"></footer>
+<noscript><div class="noscript">Active JavaScript pour la navigation, les filtres et les formulaires. Pour consulter mon CV : <a href="assets/CV-Abdrahamane-KONATE.pdf">télécharger le PDF</a>.</div></noscript>
+</body></html>

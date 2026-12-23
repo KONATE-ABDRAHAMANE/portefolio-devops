@@ -1,7 +1,6 @@
 services:
   - type: web
-    name: portfolio-konate-static
+    name: portfolio-konate-v2
     runtime: static
-    buildCommand: "echo Portfolio statique pret"
-    staticPublishPath: .
-    autoDeployTrigger: commit
+    buildCommand: echo Portfolio ready
+    staticPublishPath: ./public
