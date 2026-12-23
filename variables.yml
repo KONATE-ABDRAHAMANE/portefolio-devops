@@ -1,11 +1,17 @@
-nom_du_projet: "Deployement Apache"
+---
+nom_du_projet: "Déploiement Portfolio DevOps"
 groupe_cible: "webservers"
-utilisateur: "admin"
+environnement: "production"
+
+service: "apache2"
+port: 8081
+web_root: "/var/www/portefolio-devops"
 
 paquets:
   - apache2
   - curl
 
-service: "apache2"
-port: 80
-environnement: "production"
+fichiers:
+  - index.html
+  - style.css
+  - app.js
