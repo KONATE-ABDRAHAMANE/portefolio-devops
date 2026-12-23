@@ -1,88 +1,71 @@
-
 ---
-- name: {{ nom_du_projet | tojson }}
-  hosts: {{ groupe_cible | tojson }}
+- name: "{{ nom_du_projet }}"
+  hosts: "{{ groupe_cible }}"
   become: true
-
-  vars:
-    portfolio_root: {{ web_root | tojson }}
-    portfolio_port: {{ port }}
-    portfolio_service: {{ service | tojson }}
-    portfolio_env: {{ environnement | tojson }}
-    portfolio_packages: {{ paquets | tojson }}
-    portfolio_files: {{ fichiers | tojson }}
-
-{% raw %}
-    portfolio_source: "{{ playbook_dir }}/.."
 
   tasks:
 
-    # INSTALLATION
+    # ==========================================
+    # INSTALLATION DES PAQUETS
+    # ==========================================
 
     - name: Installer les paquets nécessaires
       ansible.builtin.apt:
-        name: "{{ portfolio_packages }}"
+        name:
+{% for paquet in paquets %}
+          - "{{ paquet }}"
+{% endfor %}
         state: present
         update_cache: true
         cache_valid_time: 3600
 
-    # PREPARATION DES REPERTOIRES
+    - name: Démarrer et activer Apache
+      ansible.builtin.service:
+        name: "{{ service }}"
+        state: started
+        enabled: true
 
-    - name: Créer les répertoires du portfolio
+    # ==========================================
+    # DEPLOIEMENT DU PORTFOLIO V2
+    # ==========================================
+
+    - name: Créer le répertoire du portfolio
       ansible.builtin.file:
-        path: "{{ item }}"
+        path: "{{ web_root }}"
         state: directory
         owner: root
         group: root
         mode: "0755"
-      loop:
-        - "{{ portfolio_root }}"
-        - "{{ portfolio_root }}/assets"
 
-    # DEPLOIEMENT DU SITE
-
-    - name: Déployer les fichiers du portfolio
+    - name: Déployer tous les fichiers publics
       ansible.builtin.copy:
-        src: "{{ portfolio_source }}/{{ item }}"
-        dest: "{{ portfolio_root }}/{{ item }}"
-        owner: root
-        group: root
-        mode: "0644"
-      loop: "{{ portfolio_files }}"
-
-    - name: Déployer les ressources et le CV
-      ansible.builtin.copy:
-        src: "{{ portfolio_source }}/assets/"
-        dest: "{{ portfolio_root }}/assets/"
+        src: "{% raw %}{{ playbook_dir }}{% endraw %}/../{{ source | default('public') }}/"
+        dest: "{{ web_root }}/"
         owner: root
         group: root
         mode: "0644"
         directory_mode: "0755"
-
-    # CONFIGURATION APACHE
-
     - name: Configurer le port Apache
       ansible.builtin.lineinfile:
         path: /etc/apache2/ports.conf
-        regexp: '^\s*Listen\s+{{ portfolio_port }}\s*$'
-        line: "Listen {{ portfolio_port }}"
+        regexp: '^\s*Listen\s+{{ port }}\s*$'
+        line: "Listen {{ port }}"
         state: present
-        backup: true
       notify: Recharger Apache
 
-    - name: Configurer le VirtualHost
+    - name: Configurer le VirtualHost du portfolio
       ansible.builtin.copy:
         dest: /etc/apache2/sites-available/portefolio-devops.conf
         owner: root
         group: root
         mode: "0644"
         content: |
-          <VirtualHost *:{{ portfolio_port }}>
+          <VirtualHost *:{{ port }}>
               ServerName portfolio.local
-              DocumentRoot {{ portfolio_root }}
+              DocumentRoot {{ web_root }}
               DirectoryIndex index.html
 
-              <Directory {{ portfolio_root }}>
+              <Directory {{ web_root }}>
                   Options -Indexes
                   AllowOverride None
                   Require all granted
@@ -93,64 +76,65 @@
           </VirtualHost>
       notify: Recharger Apache
 
-    - name: Activer le VirtualHost du portfolio
+    - name: Activer le portfolio
       ansible.builtin.command: a2ensite portefolio-devops.conf
       args:
         creates: /etc/apache2/sites-enabled/portefolio-devops.conf
+      notify: Recharger Apache
+
+    - name: Désactiver la page Apache par défaut
+      ansible.builtin.command: a2dissite 000-default.conf
+      args:
+        removes: /etc/apache2/sites-enabled/000-default.conf
       notify: Recharger Apache
 
     - name: Vérifier la configuration Apache
       ansible.builtin.command: apache2ctl configtest
       changed_when: false
 
-    - name: Démarrer et activer Apache
-      ansible.builtin.service:
-        name: "{{ portfolio_service }}"
-        state: started
-        enabled: true
-
     - name: Appliquer les changements Apache
       ansible.builtin.meta: flush_handlers
 
-    # TESTS ET VALIDATION
-
-    - name: Tester le portfolio
+    - name: Vérifier la disponibilité des pages
       ansible.builtin.uri:
-        url: "http://127.0.0.1:{{ portfolio_port }}/"
-        status_code: 200
-        return_content: true
-      register: verification
-
-    - name: Vérifier le contenu de la page
-      ansible.builtin.assert:
-        that:
-          - "'Abdrahamane KONATE' in verification.content"
-        success_msg: "Le portfolio est correctement déployé."
-        fail_msg: "Le contenu du portfolio est incorrect."
-
-    - name: Vérifier les fichiers accessibles
-      ansible.builtin.uri:
-        url: "http://127.0.0.1:{{ portfolio_port }}/{{ item }}"
-        method: HEAD
+        url: "http://127.0.0.1:{{ port }}/{% raw %}{{ item }}{% endraw %}"
         status_code: 200
       loop:
-        - style.css
-        - app.js
-        - assets/CV-Abdrahamane-KONATE.pdf
+        - index.html
+        - projets.html
+        - competences.html
+        - parcours.html
+        - contact.html
+        - confidentialite.html
+        - merci.html
 
-    - name: Afficher le résultat du déploiement
+    - name: Vérifier la configuration Formspree
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ port }}/config.js"
+        status_code: 200
+        return_content: true
+      register: formspree_config
+
+    - name: Valider le lien Formspree
+      ansible.builtin.assert:
+        that:
+          - "'https://formspree.io/f/xqpbgyyp' in formspree_config.content"
+        success_msg: "API Formspree correctement intégrée"
+        fail_msg: "Lien Formspree absent du fichier config.js"
+
+    - name: Afficher les informations du déploiement
       ansible.builtin.debug:
         msg:
           - "Déploiement réussi"
-          - "Serveur : {{ inventory_hostname }}"
-          - "Environnement : {{ portfolio_env }}"
-          - "URL : http://{{ inventory_hostname }}:{{ portfolio_port }}"
+          - "Environnement : {{ environnement }}"
+          - "Serveur : {% raw %}{{ inventory_hostname }}{% endraw %}"
+          - "Port : {{ port }}"
+          - "DocumentRoot : {{ web_root }}"
+          - "URL : http://{% raw %}{{ ansible_host | default(inventory_hostname) }}{% endraw %}:{{ port }}"
 
   handlers:
 
     - name: Recharger Apache
       ansible.builtin.service:
-        name: "{{ portfolio_service }}"
+        name: "{{ service }}"
         state: reloaded
-
-{% endraw %}

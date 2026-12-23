@@ -4,14 +4,11 @@ groupe_cible: "webservers"
 environnement: "production"
 
 service: "apache2"
-port: 8081
+port: 80
 web_root: "/var/www/portefolio-devops"
+
+source: "public"
 
 paquets:
   - apache2
   - curl
-
-fichiers:
-  - index.html
-  - style.css
-  - app.js
