@@ -1,3 +1,5 @@
+"use strict";
+
 window.PORTFOLIO_CONFIG = {
-    contactEndpoint: "https://formspree.io/f/xqpbgyyp"
+  contactEndpoint: "/api/contact"
 };

@@ -1,106 +1,269 @@
+
+"use strict";
+
 const form = document.getElementById("contact-form");
 const submit = document.getElementById("submit");
 const status = document.getElementById("form-status");
 
 const endpoint = window.PORTFOLIO_CONFIG.contactEndpoint;
 
-let mode = "email";
-
-document.getElementById("challenge").hidden = true;
-
-document.getElementById("sms-note").textContent =
-    "Votre demande de rappel sera transmise par e-mail.";
-
-status.textContent = "";
-submit.disabled = false;
-
-// Gestion des deux modes de contact
 const tabs = document.querySelectorAll(".form-tab");
 
-tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
+const emailFields = document.getElementById("email-fields");
+const callbackFields = document.getElementById("callback-fields");
 
-        mode = tab.dataset.mode;
+const challenge = document.getElementById("challenge");
 
-        tabs.forEach(t => {
-            t.setAttribute("aria-pressed", t === tab);
-        });
+const smsConsentLabel =
+  document.getElementById("sms-consent-label");
 
-        const emailFields =
-            document.getElementById("email-fields");
+const smsConsent =
+  form.querySelector('[name="smsConsent"]');
 
-        const callbackFields =
-            document.getElementById("callback-fields");
+const smsNote = document.getElementById("sms-note");
 
-        emailFields.hidden = mode !== "email";
-        emailFields.disabled = mode !== "email";
+let mode = "email";
+let config = null;
+let widgetId = null;
+let turnstileToken = "";
 
-        callbackFields.hidden = mode !== "callback";
-        callbackFields.disabled = mode !== "callback";
+// Afficher un message
+function setStatus(message) {
+  status.textContent = message;
+}
 
-        submit.textContent = mode === "email"
-            ? "Envoyer mon message"
-            : "Demander un rappel";
+// Initialisation du CAPTCHA
+function renderChallenge() {
+  if (
+    !config ||
+    !window.turnstile ||
+    !config.emailEnabled ||
+    widgetId !== null
+  ) {
+    return;
+  }
+
+  challenge.hidden = false;
+
+  widgetId = window.turnstile.render("#challenge", {
+    sitekey: config.siteKey,
+    action: "portfolio_contact",
+
+    callback: (token) => {
+      turnstileToken = token;
+      submit.disabled = false;
+      setStatus("Vérification réussie. Tu peux envoyer ta demande.");
+    },
+
+    "expired-callback": () => {
+      turnstileToken = "";
+      setStatus("La vérification a expiré. Recommence.");
+
+    },
+
+    "error-callback": () => {
+      turnstileToken = "";
+      setStatus("Erreur de vérification anti-spam.");
+    }
+  });
+}
+
+// Callback appelé par Cloudflare
+window.onPortfolioTurnstileLoad = () => {
+  renderChallenge();
+};
+
+// Configuration du backend
+async function initializeContact() {
+  try {
+    const response = await fetch(endpoint, {
+      method: "GET",
+      cache: "no-store"
     });
-});
 
-// Envoi vers Formspree
-form.addEventListener("submit", async event => {
+    if (!response.ok) {
+      throw new Error("Configuration indisponible");
+    }
 
-    event.preventDefault();
+    config = await response.json();
+
+    if (!config.emailEnabled) {
+      throw new Error("Service de contact non configuré");
+    }
+
+    // Gestion des SMS
+    if (config.smsEnabled) {
+      smsConsentLabel.hidden = false;
+      smsConsent.required = true;
+
+      smsNote.textContent =
+        "Une confirmation SMS sera envoyée après votre demande de rappel.";
+
+    } else {
+      smsConsentLabel.hidden = true;
+      smsConsent.required = false;
+
+      smsNote.textContent =
+        "Le service SMS est momentanément indisponible. Votre demande sera transmise par e-mail.";
+    }
+
+    renderChallenge();
+
+    setStatus("Service de contact prêt.");
+
+  } catch (error) {
+    console.error(error);
+
+    setStatus(
+      "Le service de contact est momentanément indisponible."
+    );
 
     submit.disabled = true;
-    tabs.forEach(tab => tab.disabled = true);
+  }
+}
 
-    status.textContent = "Envoi en cours...";
+// Changement de mode
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
 
-    const data = new FormData(form);
+    mode = tab.dataset.mode;
 
-    data.set("type_contact", mode === "email"
-        ? "Message"
-        : "Demande de rappel");
+    tabs.forEach(item => {
+      item.setAttribute(
+        "aria-pressed",
+        String(item === tab)
+      );
+    });
 
-    // Protection anti-spam Formspree
-    data.set("_gotcha", data.get("website") || "");
-    data.delete("website");
+    emailFields.hidden = mode !== "email";
+    emailFields.disabled = mode !== "email";
 
-    try {
+    callbackFields.hidden = mode !== "callback";
+    callbackFields.disabled = mode !== "callback";
 
-        const response = await fetch(endpoint, {
-            method: "POST",
-            body: data,
-            headers: {
-                "Accept": "application/json"
-            }
-        });
+    submit.textContent =
+      mode === "email"
+        ? "Envoyer mon message ↗"
+        : "Demander un rappel ↗";
 
-        if (!response.ok) {
-            throw new Error("Échec de l'envoi");
-        }
+    smsConsent.required =
+      mode === "callback" && !!config?.smsEnabled;
 
-        status.textContent = "Message envoyé avec succès !";
-
-        sessionStorage.setItem(
-            "ak-contact-receipt",
-            JSON.stringify({
-                ok: true,
-                mode: mode,
-                smsQueued: false
-            })
-        );
-
-        form.reset();
-
-        window.location.href = "merci.html";
-
-    } catch (error) {
-
-        status.textContent =
-            "Envoi impossible. Veuillez réessayer.";
-
-    } finally {
-
-        submit.disabled = false;
-        tabs.forEach(tab => tab.disabled = false);
-    }
+    setStatus(
+      mode === "email"
+        ? "Mode message par e-mail."
+        : "Mode demande de rappel."
+    );
+  });
 });
+
+// Soumission
+form.addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  if (!turnstileToken) {
+    setStatus("Veuillez terminer la vérification anti-spam.");
+    return;
+  }
+
+  if (!form.reportValidity()) {
+    return;
+  }
+
+  submit.disabled = true;
+
+  tabs.forEach(tab => {
+    tab.disabled = true;
+  });
+
+  setStatus("Transmission de votre demande en cours...");
+
+  const formData = new FormData(form);
+
+  const data = {
+    mode,
+    name: formData.get("name"),
+    consent: formData.get("consent") === "on",
+    website: formData.get("website") || "",
+    token: turnstileToken
+  };
+
+  if (mode === "email") {
+    data.email = formData.get("email");
+    data.subject = formData.get("subject");
+    data.message = formData.get("message");
+
+  } else {
+    data.phone = formData.get("phone");
+    data.slot = formData.get("slot");
+    data.context = formData.get("context") || "";
+    data.smsConsent = smsConsent.checked;
+  }
+
+  try {
+
+    const response = await fetch(endpoint, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(
+        result.error || "Échec de transmission."
+      );
+    }
+
+    sessionStorage.setItem(
+      "ak-contact-receipt",
+      JSON.stringify({
+        ok: true,
+        mode,
+        smsQueued: result.smsQueued === true,
+        visitorSmsQueued: result.visitorSmsQueued === true
+      })
+    );
+
+    form.reset();
+
+    window.location.href = "merci.html";
+
+  } catch (error) {
+
+    console.error(error);
+
+    setStatus(
+      error.message || "Envoi impossible. Veuillez réessayer."
+    );
+
+    // Un jeton Turnstile ne doit pas être réutilisé.
+    turnstileToken = "";
+
+    if (
+      window.turnstile &&
+      widgetId !== null
+    ) {
+      window.turnstile.reset(widgetId);
+    }
+
+  } finally {
+
+    submit.disabled = false;
+
+    tabs.forEach(tab => {
+      tab.disabled = false;
+    });
+
+  }
+});
+
+// Démarrage
+initializeContact();
